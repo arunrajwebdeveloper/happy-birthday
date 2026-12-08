@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Crafty+Girls&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      @property --bg-1-x {
+        syntax: "<number>";
+        inherits: true;
+        initial-value: 0;
+      }
+      @property --bg-2-x {
+        syntax: "<number>";
+        inherits: true;
+        initial-value: 0;
+      }
+      @property --bg-2-y {
+        syntax: "<number>";
+        inherits: true;
+        initial-value: 0;
+      }
+      @property --bg-3-x {
+        syntax: "<number>";
+        inherits: true;
+        initial-value: 0;
+      }
+      @property --bg-3-y {
+        syntax: "<number>";
+        inherits: true;
+        initial-value: 0;
+      }
+      :root {
+        --bg-color: hsl(240deg 10% 12%);
+        --bg-grain: url("https://assets.codepen.io/64/svgNoise2.svg");
+        --bg-grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 600 600' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        --shadow-size: max(140px, 40vw);
+        --shadow-size-fallback: 40vw;
+        --shadow-blur: 60;
+        --color-1: #6328da;
+        --color-2: #ff1bf1;
+        --color-3: #008cea;
+        --bg-1-x: 0;
+        --bg-1-y: 0;
+        --bg-2-x: 0;
+        --bg-2-y: 0;
+        --bg-3-x: 0;
+        --bg-3-y: 0;
+      }
+
+      @supports (color: color(display-p3 1 1 1)) {
+        :root {
+          --color-1: color(display-p3 0.36 0.17 0.82);
+          --color-2: color(display-p3 0.95 0.04 0.95);
+          --color-3: color(display-p3 0.01 0.53 0.99);
+        }
+      }
+      @media (min-width: 960px) {
+        :root {
+          --shadow-size: max(72px, 25vw);
+          --shadow-size-fallback: 25vw;
+          --shadow-blur: 80;
+        }
+      }
+      * {
+        box-sizing: border-box;
+        outline: calc(var(--debug) * 1px) dashed red;
+      }
+      *:before,
+      *:after {
+        outline: calc(var(--debug) * 1px) dashed red;
+      }
+
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        padding: 0;
+        margin: 0;
+      }
+
+      body {
+        display: grid;
+        grid-template-columns: repeat(1, 1fr);
+        background: var(--bg-color);
+        z-index: 1;
+        position: relative;
+      }
+      body:before {
+        content: "";
+        position: absolute;
+        display: block;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+        background:
+          radial-gradient(
+            circle var(--shadow-size, var(--shadow-size-fallback)) at 20vw 0,
+            var(--color-1, red) 100%,
+            transparent 0
+          ),
+          radial-gradient(
+            circle var(--shadow-size, var(--shadow-size-fallback)) at 100vw 0,
+            var(--color-2, red) 100%,
+            transparent 0
+          ),
+          radial-gradient(
+            circle calc(var(--shadow-size, var(--shadow-size-fallback)) * 1.2)
+              at 50vw 115vh,
+            var(--color-3, red) 100%,
+            transparent 0
+          );
+        top: 0;
+        left: 0;
+        opacity: 0.5;
+        filter: blur(calc(var(--shadow-blur) * 1px));
+        mix-blend-mode: hue;
+      }
+      body:after {
+        content: "";
+        display: block;
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        z-index: -1;
+        top: 0;
+        left: 0;
+        filter: contrast(145%) brightness(650%) invert(100%);
+        mix-blend-mode: screen;
+        background: var(--bg-grain);
+        background-size: 500px;
+      }
+
+      #cake-section {
+        display: none;
+      }
+
+      p.lg-txt {
+        color: white;
+        font-size: 100px;
+        mix-blend-mode: lighten;
+        font-weight: 650;
+        font-stretch: 110%;
+        letter-spacing: -0.04em;
+        background:
+          var(--bg-grain),
+          conic-gradient(
+            from 140deg at calc(var(--bg-1-x) * 1%) 90%,
+            #1a0d00,
+            #00011a,
+            #fffffa,
+            #15009e,
+            #d232aa,
+            #fa8c3d,
+            #fff480,
+            #fffffa,
+            #7ed4fb,
+            #040d8b,
+            #010014
+          ),
+          radial-gradient(
+            ellipse at calc(var(--bg-2-x) * 1%) calc(var(--bg-2-y) * 1%),
+            white 12%,
+            transparent 35%
+          ),
+          radial-gradient(
+            ellipse at calc(var(--bg-3-x) * 1%) calc(var(--bg-3-y) * 1%),
+            #61a8fa,
+            transparent 35%
+          );
+        background-repeat: repeat;
+        background-size: 120px, cover;
+        background-blend-mode: color-burn;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        opacity: 1;
+        animation: bg 20s linear infinite alternate;
+      }
+
+      @keyframes bg {
+        0% {
+          --bg-1-x: calc(50 / 2);
+          --bg-2-y: calc(80 / 2);
+          --bg-2-x: calc(70 / 2);
+          --bg-3-y: calc(40 / 2);
+          --bg-3-x: calc(90 / 2);
+        }
+        25% {
+          --bg-1-x: 30;
+          --bg-2-y: 50;
+          --bg-2-x: 80;
+          --bg-3-y: 20;
+          --bg-3-x: 70;
+        }
+        50% {
+          --bg-1-x: 10;
+          --bg-2-y: 40;
+          --bg-2-x: 30;
+          --bg-3-y: 80;
+          --bg-3-x: 50;
+        }
+        75% {
+          --bg-1-x: 70;
+          --bg-2-y: 10;
+          --bg-2-x: 50;
+          --bg-3-y: 30;
+          --bg-3-x: 40;
+        }
+        100% {
+          --bg-1-x: calc(50 / 2);
+          --bg-2-y: calc(80 / 2);
+          --bg-2-x: calc(70 / 2);
+          --bg-3-y: calc(40 / 2);
+          --bg-3-x: calc(90 / 2);
+        }
+      }
+
+      html,
+      body {
+        width: 100%;
+        min-height: 100%;
+        font-family: "Crafty Girls", sans-serif;
+        user-select: none;
+      }
+
+      .wrapper {
+        width: 100%;
+        margin: auto;
+        max-width: 600px;
+        position: relative;
+        z-index: 100;
+      }
+
+      .content {
+        text-align: center;
+      }
+      p.sm-txt {
+        font-size: 60px;
+        line-height: normal;
+        color: #fff;
+      }
+
+      .clock-txt {
+        font-size: 18px;
+        line-height: normal;
+        color: #fff;
+        text-align: center;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      #sync-btn {
+        font-size: 13px;
+        color: #fff;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+      /* p.lg-txt {
+        font-size: 100px;
+        line-height: normal;
+        font-weight: 500;
+      } */
+
+      button.btn {
+        border: 0;
+        outline: 0;
+        background-color: #d2330b;
+        color: #fff;
+        height: 54px;
+        min-width: 200px;
+        border-radius: 80px;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: 500;
+        font-family: sans-serif;
+        box-shadow: 0px 12px 20px 0px rgb(210 51 11 / 43%);
+        margin-top: 30px;
+      }
+
+      button.btn:active {
+        box-shadow: 0px 8px 20px 0px rgb(210 51 11 / 43%);
+      }
+
+      .img {
+        width: 300px;
+        height: 300px;
+        margin: 0 auto 20px;
+        display: block;
+      }
+
+      .timer {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin-top: 40px;
+      }
+
+      div#wait-section {
+        max-width: 520px;
+        margin: 100px auto 0;
+        padding: 20px;
+        z-index: 100;
+        position: relative;
+      }
+
+      .time-box {
+        background: #16213e;
+        padding: 15px 20px;
+        border-radius: 10px;
+        min-width: 70px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      .time-box span {
+        display: block;
+        font-size: 2rem;
+        font-weight: bold;
+        color: #feca57;
+      }
+
+      .time-box small {
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        color: #a4b0be;
+      }
+
+      @media screen and (max-width: 400px) {
+        .img {
+          width: 200px;
+          height: 200px;
+        }
+
+        p.sm-txt {
+          font-size: 30px;
+        }
+
+        p.lg-txt {
+          font-size: 60px;
+        }
+
+        button.btn {
+          height: 50px;
+          min-width: 200px;
+          cursor: pointer;
+          font-size: 16px;
+        }
+
+        .time-box {
+          padding: 15px;
+          min-width: 50px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="wait-section">
+      <p class="clock-txt">
+        A special surprise is unlocking soon. Come back when the clock hits
+        zero!
+      </p>
+
+      <div class="timer">
+        <div class="time-box"><span id="days">00</span><small>Days</small></div>
+        <div class="time-box">
+          <span id="hours">00</span><small>Hours</small>
+        </div>
+        <div class="time-box">
+          <span id="minutes">00</span><small>Mins</small>
+        </div>
+        <div class="time-box">
+          <span id="seconds">00</span><small>Secs</small>
+        </div>
+      </div>
+
+      <div
+        style="
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          margin-top: 40px;
+        "
+      >
+        <p id="sync-btn" onclick="manualSync()">↻ Sync Clock</p>
+      </div>
+    </div>
+    <div class="wrapper" id="cake-section">
+      <img src="./cake.svg" alt="" class="img" />
+      <div class="content">
+        <p class="sm-txt">Happy birthday!!</p>
+        <p class="lg-txt">Ammus</p>
+        <button class="btn" onclick="confetti()">🎉 Celebrate!!!</button>
+      </div>
+    </div>
+
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/canvas-confetti@1/dist/confetti.browser.min.js"
+    ></script>
+
+    <script>
+      // Target: December 10, 2026 at 12:00:00 AM (Local Time)
+      // Note: JavaScript months are 0-indexed (0 = Jan, 11 = Dec)
+      const targetDate = new Date(2026, 11, 10, 0, 0, 0).getTime();
+
+      const waitSection = document.getElementById("wait-section");
+      const cakeSection = document.getElementById("cake-section");
+
+      function updateScreen() {
+        const now = new Date().getTime();
+        const distance = targetDate - now;
+
+        // If the birthday time has arrived or passed
+        if (distance <= 0) {
+          waitSection.style.display = "none";
+          cakeSection.style.display = "block"; // Change to "flex" if your cake uses flexbox
+          clearInterval(timerInterval);
+          return;
+        }
+
+        // Calculate time remaining
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor(
+          (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60),
+        );
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        // Add leading zeros (e.g., "05" instead of "5")
+        document.getElementById("days").innerText = String(days).padStart(
+          2,
+          "0",
+        );
+        document.getElementById("hours").innerText = String(hours).padStart(
+          2,
+          "0",
+        );
+        document.getElementById("minutes").innerText = String(minutes).padStart(
+          2,
+          "0",
+        );
+        document.getElementById("seconds").innerText = String(seconds).padStart(
+          2,
+          "0",
+        );
+      }
+
+      // Run immediately on page load so there is no 1-second delay
+      updateScreen();
+
+      // Update every second
+      const timerInterval = setInterval(updateScreen, 1000);
+
+      // -----------
+      function manualSync() {
+        const btn = document.getElementById("sync-btn");
+        btn.innerText = "✓ Synced!";
+
+        // Immediately recalculate time & check if cake should show
+        updateScreen();
+
+        // Reset button text after 1.5 seconds
+        setTimeout(() => {
+          btn.innerText = "↻ Sync Clock";
+        }, 1500);
+      }
+    </script>
+  </body>
+</html>
