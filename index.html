@@ -98,6 +98,9 @@
         z-index: 1;
         position: relative;
       }
+      body {
+        overflow: hidden;
+      }
       body:before {
         content: "";
         position: absolute;
@@ -335,7 +338,42 @@
         color: #a4b0be;
       }
 
-      @media screen and (max-width: 400px) {
+      span.heart {
+        height: 30px;
+        width: 30px;
+        -webkit-border-radius: 50%;
+        -moz-border-radius: 50%;
+        border-radius: 50%;
+        background-image: url("https://cdn-icons-png.flaticon.com/512/833/833472.png");
+        -webkit-background-size: cover;
+        background-size: cover;
+        background-position: center;
+        position: absolute;
+        pointer-events: none;
+        left: 50%;
+        top: 50%;
+        transform: scale(0);
+        -webkit-animation: scroll 1s linear;
+        -o-animation: scroll 1s linear;
+        animation: scroll 1s linear;
+        z-index: 110;
+      }
+
+      @keyframes scroll {
+        0% {
+          transform: scale(0);
+          opacity: 1;
+          filter: hue-rotate(0);
+        }
+
+        100% {
+          transform: scale(1.5);
+          opacity: 0;
+          filter: hue-rotate(360deg);
+        }
+      }
+
+      @media screen and (max-width: 700px) {
         .img {
           width: 200px;
           height: 200px;
@@ -474,6 +512,34 @@
           btn.innerText = "↻ Sync Clock";
         }, 1500);
       }
+
+      // -----------
+
+      const body = document.querySelector("body");
+
+      body.addEventListener("mousemove", (e) => {
+        const xPosition = e.offsetX;
+
+        const yPosition = e.offsetY;
+
+        const spanElement = document.createElement("span");
+        spanElement.classList.add("heart");
+        spanElement.style.left = xPosition + "px";
+
+        spanElement.style.top = yPosition + "px";
+
+        const size = Math.random() * 100;
+
+        spanElement.style.width = size + "px";
+
+        spanElement.style.height = size + "px";
+
+        body.appendChild(spanElement);
+
+        setTimeout(() => {
+          spanElement.remove();
+        }, 3000);
+      });
     </script>
   </body>
 </html>
