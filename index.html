@@ -604,8 +604,8 @@
 
       // Target: December 10, 2026 at 12:00:00 AM (Local Time)
       // Note: JavaScript months are 0-indexed (0 = Jan, 11 = Dec)
-      const targetDate = new Date(2026, 11, 10, 0, 0, 0).getTime();
-      // const targetDate = Date.now() + 1000;
+      // const targetDate = new Date(2026, 11, 10, 0, 0, 0).getTime();
+      const targetDate = Date.now() + 1000;
 
       const waitSection = document.getElementById("wait-section");
       const cakeSection = document.getElementById("cake-section");
